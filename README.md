@@ -1,187 +1,225 @@
-﻿# AlBab Student Hub
+﻿<p align="center">
+  <img src="./assets/albab-app-banner.svg" alt="AlBab Student Hub: PySide6 and QML desktop app with AI chat, fourteen academic tools and local SQLite storage" width="100%">
+</p>
 
-> AI-powered desktop companion for university students — chat, mathematics, 3D, history, geography and study tools in one place.
+<p align="center">
+  <strong>One desktop window for AI chat, mathematics, 3D, history, geography and study tools.</strong>
+</p>
 
-**AlBab Student Hub** is a cross-platform desktop application built with **Python + Qt (PySide6 / QML)**. It combines a Gemini-powered AI chat assistant with a suite of 14 academic tools, an OpenCode CLI terminal, multi-account user profiles, dark mode and an offline-first SQLite data layer.
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-00ffcc?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="https://doc.qt.io/qtforpython/"><img alt="PySide6" src="https://img.shields.io/badge/UI-PySide6%20QML-28c840?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="https://www.sqlite.org/"><img alt="SQLite WAL" src="https://img.shields.io/badge/storage-SQLite%20WAL-febc2e?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="https://aistudio.google.com/apikey"><img alt="Gemini API" src="https://img.shields.io/badge/AI-Gemini-ff5f57?style=for-the-badge&labelColor=0d1117"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-ff2e88?style=for-the-badge&labelColor=0d1117"></a>
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> •
+  <a href="#why-it-works-offline-first">Why offline-first</a> •
+  <a href="#getting-started">Getting started</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#configuration">Configuration</a> •
+  <a href="#behavior-and-data-notes">Behavior</a> •
+  <a href="#troubleshooting">Troubleshooting</a> •
+  <a href="#development">Development</a> •
+  <a href="#license">License</a>
+</p>
 
 ---
 
-## Highlights
+**AlBab Student Hub** is a cross-platform desktop application built with Python and Qt (PySide6 / QML). It combines a Gemini-powered or OpenCode CLI chat assistant with 14 academic tools, multi-account profiles, a light/dark theme and an offline-first SQLite data layer.
 
-- **AI Chat** — Interact with Google **Gemini** (function calling: math, code, file handling, system tools) or an **OpenCode CLI** terminal provider, with persistent, pinnable chat sessions.
+<p align="center">
+  <img src="./assets/albab-app-demo.svg" alt="Demo: developer launch, provider rotation, page shortcuts, pinned session and local persistence" width="900">
+</p>
+
+<details>
+<summary><strong>Text transcript</strong></summary>
+
+```text
+$ python main.py --dev
+provider: Gemini | 3 keys loaded, rotation enabled
+Ctrl+1 chat | Ctrl+2 tools | Ctrl+3 mind maps | Ctrl+4 settings
+session pinned; messages persisted in ./data-dev/app.db
+Tool: Equation Solver -> result exported with Ctrl+E
+theme: dark | offline-first state ready
+```
+
+</details>
+
+## What it does
+
+- **AI chat** — Google Gemini with function calling (math, code, file handling and system tools), or an OpenCode CLI terminal provider. Sessions are persistent and pinnable.
 - **14 academic tools** — Calculator, Equation Solver, Graph Plotter, Formula Library, Linear Algebra, Graph Algorithms, Statistics, Geometry, 3D Creator, Timeline, Source Analyzer, Coordinates, Demographics and AI-powered Mind Maps.
-- **AI Mind Maps** — Generate visual mind maps from any document or text using Gemini or Groq, with a smart local TF-IDF fallback when no API key is configured.
-- **Profiles & authentication** — Multi-account email login with faculty context, remembered across sessions.
-- **Dark / light theme** — First-class native Qt Quick UI with a polished, glassy look.
-- **Keyboard-first** — `Ctrl+1–4` page switching plus new / close / export shortcuts on every page.
-- **Offline-first storage** — SQLite with WAL, JSON migration path, chat history and tool state persisted locally.
-- **One-file distribution** — Ship a single Windows executable via PyInstaller (`build_app.ps1`).
+- **AI mind maps** — generate visual mind maps from a document or text with Gemini or Groq, with a local TF-IDF fallback when no API key is configured.
+- **Profiles and authentication** — multi-account email login with faculty context, remembered across sessions.
+- **Theme and navigation** — native Qt Quick UI with light/dark modes and keyboard-first page switching.
+- **Local persistence** — SQLite in WAL mode, with JSON migration for legacy settings and users.
+- **One-file build** — a Windows PowerShell script produces a standalone `AlBab.exe` with PyInstaller.
 
----
+## Why offline-first
 
-## Tech Stack
+Chat history, tool state and app settings live in a local SQLite database. AI requests still need connectivity or a configured local provider, but the rest of the workspace remains available offline. Data never leaves the machine except through the provider you explicitly configure.
 
-| Layer      | Technology |
-| ---------- | ---------- |
-| Language   | Python 3.10+ |
-| UI         | PySide6 (Qt Quick / QML) |
-| AI         | Google Gemini (REST/SDK), Groq (OpenAI-compatible), opencode CLI |
-| Math & data| NumPy, Matplotlib, SymPy, SciPy (via backend modules) |
-| 3D         | trimesh |
-| Geo        | geopandas, cartopy, shapely |
-| Documents  | PyPDF2 |
-| Storage    | SQLite (WAL mode) |
-| Build      | PyInstaller (one-file Windows EXE) |
-
----
+| Layer | Technology |
+| --- | --- |
+| Language | Python 3.10+ |
+| UI | PySide6 (Qt Quick / QML) |
+| AI | Google Gemini, Groq (mind maps), OpenCode CLI |
+| Math and data | NumPy, Matplotlib, SymPy, SciPy via backend modules |
+| 3D | trimesh |
+| Geo | geopandas, cartopy, shapely |
+| Documents | PyPDF2 |
+| Storage | SQLite in WAL mode |
+| Build | PyInstaller one-file Windows EXE |
 
 ## Screenshots
 
-| AI Chat — session library (pin ⌫ delete) | Tools — 14 academic tools |
-| ----------------------------------------- | ------------------------- |
-| ![AI Chat](screenshots/ai-chat.png)       | ![Tools](screenshots/tools.png) |
+| AI Chat session library | Tools grid |
+| --- | --- |
+| ![AI Chat](screenshots/ai-chat.png) | ![Tools](screenshots/tools.png) |
 
----
-
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- **Python 3.10 or newer**
-- Optional: an **OpenCode CLI** (`opencode`) installed and available on `PATH` when using the OpenCode chat provider
-- A **Gemini API key** (free) from <https://aistudio.google.com/apikey> for the AI features
+- Python 3.10 or newer
+- Optional: `opencode` installed and on `PATH` when using the OpenCode chat provider
+- Optional: a Gemini API key for AI features
 
 ### Setup
 
 ```bash
-# 1. Clone and enter the project
 git clone https://github.com/SaadEddine-ware/AlBab-app.git
 cd AlBab-app
 
-# 2. (Recommended) Create a virtual environment
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-source .venv/bin/activate     # Linux / macOS
+source .venv/bin/activate     # macOS / Linux
 
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the app
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-### Run in developer mode
+### Developer mode
 
 ```bash
 python main.py --dev
-# or simply:
+# Windows PowerShell alternative:
 ./dev.ps1
 ```
 
-Developer mode stores data in a local `data-dev/` folder (isolated from your personal data), appends `[DEV]` to the window title and is ideal for hacking on the UI.
+Developer mode stores data in `./data-dev/`, appends `[DEV]` to the window title and keeps personal data untouched.
 
-### Build a standalone Windows executable
+### Standalone Windows executable
 
 ```powershell
 ./build_app.ps1
 ```
 
-PyInstaller produces a single **`AlBab.exe`**, copies it to your Desktop and creates an `AlBab.lnk` shortcut. Copy the EXE anywhere — it has no runtime dependencies.
+PyInstaller produces a single `AlBab.exe`, copies it to the Desktop and creates an `AlBab.lnk` shortcut. The EXE has no runtime Python dependencies.
 
----
+## Usage
 
-## Configuration & API Keys
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+1` to `Ctrl+4` | Switch between chat, tools and the other main pages |
+| `Ctrl+N` | New item in the current page |
+| `Ctrl+W` | Close or stop the current action |
+| `Ctrl+E` | Export the current session to Markdown |
+| `Ctrl+/` | About dialog |
 
-All settings are managed from the **Settings** page and stored in SQLite:
+Typical flow: choose a provider in Settings, start a chat session, pin the ones you want to keep, then open a tool page for calculations or visual work. Sessions, messages and tool histories are saved locally.
+
+## Configuration
+
+All settings are managed from the Settings page and stored in SQLite.
 
 | Setting | Where | Purpose |
-| ------- | ----- | ------- |
-| Gemini API keys | Settings → API keys | A list of keys used with automatic **rotation** and fail-over |
-| LLM provider | Settings → AI provider | `Gemini` (chat + function calling) or `OpenCode` (CLI terminal) |
-| Theme | Settings → Appearance | Light or dark mode (applied live) |
-| Profile | Settings → Profile | First/last name, email, faculty — shared with the AI as context |
+| --- | --- | --- |
+| Gemini API keys | Settings, API keys | A list of keys with automatic rotation and fail-over |
+| LLM provider | Settings, AI provider | `Gemini` for chat and function calling, or `OpenCode` for terminal chat |
+| Theme | Settings, Appearance | Light or dark mode, applied live |
+| Profile | Settings, Profile | First name, last name, email and faculty shared with the AI as context |
 
-> **Tip:** the Mind Map tool also accepts a `GROQ_API_KEY` environment variable as an alternative to Gemini.
+The Mind Map tool also accepts a `GROQ_API_KEY` environment variable as an alternative to Gemini.
 
----
+## Behavior and data notes
 
-## Keyboard Shortcuts
+- Production data is stored in `~/.albab/app.db`; developer mode uses `./data-dev/app.db`.
+- SQLite runs with WAL mode and foreign keys enabled. Legacy JSON files are migrated on first run.
+- `Ctrl+E` exports the active session to Markdown.
+- With no API key, the Mind Map tool uses its local TF-IDF fallback; Gemini chat still needs a key or the OpenCode provider.
+- The OpenCode provider starts `opencode` as a child process from the working directory of the current mode.
 
-| Shortcut  | Action                      |
-| --------- | --------------------------- |
-| `Ctrl+1–4`| Switch between pages        |
-| `Ctrl+N`  | New item in the current page (new session, new tool…) |
-| `Ctrl+W`  | Close / stop current action |
-| `Ctrl+E`  | Export current session      |
-| `Ctrl+/`  | About dialog                |
+## Troubleshooting
 
----
+<details>
+<summary><strong>AI features report missing credentials</strong></summary>
 
-## Project Structure
+Add a Gemini API key under Settings, API keys, or install `opencode` and switch the provider to OpenCode. For mind maps only, set `GROQ_API_KEY` or rely on the local fallback.
 
-```
-albab-app/
-├── main.py                 # Application entry point, backend wiring
-├── dev.ps1                 # Developer-mode launcher
-├── build_app.ps1           # PyInstaller one-file Windows build
-├── requirements.txt        # Python dependencies
-├── core/                   # Backend logic (Python)
-│   ├── database.py         # SQLite data layer (schema + migrations)
-│   ├── chat_session_manager.py   # Chat sessions (create, rename, pin, delete)
-│   ├── gemini_backend.py   # Gemini chat backend + function calling
-│   ├── mindmap_backend.py  # AI mind maps (Gemini / Groq / local fallback)
-│   ├── key_rotation.py     # Multi-key rotation & fail-over
-│   ├── user_manager.py     # Multi-account authentication
-│   ├── settings_manager.py # Settings service (theme, provider, profile)
-│   └── …                   # Math, stats, graph, plot, mesh, geo, etc.
-├── ui/                     # QML front-end (Qt Quick/Controls)
-│   ├── main.qml            # Main window, page stack, shortcuts
-│   ├── Sidebar.qml         # Navigation rail
-│   ├── GeminiChatPage.qml  # AI chat with session panel
-│   ├── OpenCodeChatPage.qml# OpenCode terminal chat
-│   ├── ToolsPage.qml       # Tool grid (14 tools)
-│   └── …                   # One QML component per tool/page
-├── windows/                # Window/back-end adapters
-├── assets/                 # Icons and branding
-├── tests/                  # Python test suites
-└── test_app.py             # QML smoke test (loads the full UI offscreen)
-```
+</details>
 
----
+<details>
+<summary><strong>OpenCode provider cannot start</strong></summary>
 
-## Testing
+Verify that `opencode` is on `PATH` (`opencode --version` in the same terminal used to launch AlBab), then restart the app so the backend picks up the environment.
 
-Run the individual suites with plain Python — no extra framework required:
+</details>
+
+<details>
+<summary><strong>Qt warnings when running tests</strong></summary>
+
+`test_app.py` loads the full QML UI offscreen and prints every Qt warning it emits. Missing images or unresolved QML bindings show up there before the app is launched normally.
+
+</details>
+
+<details>
+<summary><strong>Build script fails to produce the EXE</strong></summary>
+
+Run `./build_app.ps1` from a PowerShell session in the repository root with dependencies installed. The script uses PyInstaller and writes `AlBab.exe` to the Desktop.
+
+</details>
+
+## Development
 
 ```bash
-python test_app.py                      # QML smoke test (offscreen load + warning scan)
-python tests/test_core.py               # Core backend logic
-python tests/test_user_manager.py       # Auth & profiles
-python tests/test_opencode.py           # OpenCode integration
-python tests/test_all_features.py       # Feature-level integration
+python test_app.py                       # QML smoke test, offscreen load + warning scan
+python tests/test_core.py                # Core backend logic
+python tests/test_user_manager.py        # Auth and profiles
+python tests/test_opencode.py            # OpenCode integration
+python tests/test_all_features.py        # Feature-level integration
 ```
 
-`test_app.py` loads the full QML application off-screen, then reports every warning emitted by the Qt engine — a fast regression net for the UI.
+`test_app.py` loads the full QML application offscreen and reports Qt engine warnings. The other suites are plain Python scripts; no test runner configuration is required.
 
----
+Project structure:
 
-## Data & Storage
+```text
+main.py                     Entry point and backend wiring
+dev.ps1                     Developer-mode launcher
+build_app.ps1               PyInstaller one-file Windows build
+requirements.txt            Python dependencies
+core/                       Backend logic: database, chat, Gemini, mind maps, keys, math, geo
+ui/                         QML front end: main window, sidebar, chat pages, tool pages
+windows/                    Window and backend adapters
+assets/                     Icons and branding
+tests/                      Python test suites
+test_app.py                 QML smoke test
+```
 
-- Data lives in `~/.albab/app.db` (production) or `./data-dev/app.db` (dev mode).
-- SQLite runs in **WAL mode** with foreign keys enabled.
-- Legacy JSON files are migrated automatically on first run.
-- Chat sessions, messages, tool histories and app state are all persisted locally and exported to Markdown via `Ctrl+E`.
+## CI
 
----
+No GitHub Actions workflow is present in this repository. Use the test scripts above locally.
 
 ## Roadmap ideas
 
-- Installer wizard (existing `installer_payload`/`source_installer` groundwork)
-- More language/localisation coverage
+- Installer wizard (existing `installer_payload` / `source_installer` groundwork)
+- More language and localisation coverage
 - Cloud sync of profiles and chat history
-
----
 
 ## License
 
-Internal / private use. See the repository owner for licensing inquiries.
+MIT. See [LICENSE](LICENSE), Copyright (c) 2026 SaadEddine-ware.

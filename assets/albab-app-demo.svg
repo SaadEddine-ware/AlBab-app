@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">AlBab Student Hub session demo</title>
+  <desc id="desc">Terminal-style demo showing developer mode launch, provider selection, a pinned chat session, a tool run and local SQLite persistence.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b0e"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .line { animation: appear 0.25s ease-out both; }
+      .l1 { animation-delay: 0.1s; } .l2 { animation-delay: 0.7s; } .l3 { animation-delay: 1.3s; }
+      .l4 { animation-delay: 1.9s; } .l5 { animation-delay: 2.5s; } .l6 { animation-delay: 3.1s; }
+      .ok { animation: pulse 2s ease-in-out infinite; }
+      @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .line,.ok { animation: none !important; opacity: 1; } }
+    </style>
+  </defs>
+  <rect width="1000" height="380" fill="url(#bg)"/>
+  <rect x="24" y="20" width="952" height="340" rx="14" fill="#0b1014" stroke="#2a343d" stroke-width="2"/>
+  <path d="M24 62 H976" stroke="#2a343d" stroke-width="1"/>
+  <circle cx="52" cy="41" r="6" fill="#ff5f57"/><circle cx="74" cy="41" r="6" fill="#febc2e"/><circle cx="96" cy="41" r="6" fill="#28c840"/>
+  <text x="124" y="47" font-size="14" fill="#8b949e">AlBab Student Hub [DEV] - session library</text>
+  <text class="line l1" x="56" y="98" font-size="17" fill="#e6edf3">$ python main.py --dev</text>
+  <text class="line l2" x="56" y="134" font-size="16" fill="#00ffcc">provider: Gemini | 3 keys loaded, rotation enabled</text>
+  <text class="line l3" x="56" y="170" font-size="16" fill="#8b949e">Ctrl+1 chat | Ctrl+2 tools | Ctrl+3 mind maps | Ctrl+4 settings</text>
+  <text class="line l4" x="56" y="206" font-size="16" fill="#8b949e">session pinned; messages persisted in ./data-dev/app.db</text>
+  <text class="line l5" x="56" y="242" font-size="16" fill="#e6edf3">Tool: Equation Solver -&gt; result exported with Ctrl+E</text>
+  <text class="line l6 ok" x="56" y="286" font-size="16" fill="#28c840">theme: dark | offline-first state ready</text>
+  <text x="56" y="330" font-size="14" fill="#8b949e">Production data lives in ~/.albab/app.db; dev mode never writes there.</text>
+</svg>
